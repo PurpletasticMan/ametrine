@@ -14,7 +14,7 @@ public final class GalaxyConfig {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 	private static GalaxyConfig instance;
 
-	public boolean hudEnabled = true;
+	public boolean hudEnabled = false;
 	public boolean showFps = true;
 	public boolean showRecordingTimer = true;
 	public boolean showKeystrokes = true;

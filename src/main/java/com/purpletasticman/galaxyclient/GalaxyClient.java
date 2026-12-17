@@ -35,6 +35,7 @@ public class GalaxyClient implements ClientModInitializer {
 		var resetKey = bind("reset_timer", -1); // not bound until the player picks a key
 
 		GalaxyHud.register();
+		GalaxyMenus.register();
 
 		ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> overlay || !StreamSafe.shouldHide(message));
 		ClientReceiveMessageEvents.ALLOW_CHAT.register((message, signed, sender, params, time) -> !StreamSafe.shouldHide(message));
