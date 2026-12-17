@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "galaxyclient",
+  "version": "${version}",
+  "name": "Galaxy Client",
+  "description": "A purple, streamer- and content-creator-friendly client mod by PurpletasticMan. Streamer Mode hides private chat, IP addresses and blocked words, clip markers make editing easier, and a clean galaxy-themed HUD shows FPS, a recording timer and keystrokes.",
+  "authors": [
+    "PurpletasticMan"
+  ],
+  "contributors": [],
+  "license": "MIT",
+  "icon": "assets/galaxyclient/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.purpletasticman.galaxyclient.GalaxyClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
