@@ -1,0 +1,68 @@
+# Galaxy Client by PurpletasticMan
+# Push a tag like v0.1.0 to build the mod, create a GitHub Release and
+# (optionally) publish to Modrinth and CurseForge.
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+      CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Set up Gradle (with caching)
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Build
+        run: ./gradlew build --stacktrace
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            build/libs/*.jar
+          generate_release_notes: true
+
+      # Only runs when you add MODRINTH_TOKEN (secret) and MODRINTH_ID (repository variable).
+      - name: Publish to Modrinth
+        if: env.MODRINTH_TOKEN != '' && vars.MODRINTH_ID != ''
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          modrinth-id: ${{ vars.MODRINTH_ID }}
+          modrinth-token: ${{ env.MODRINTH_TOKEN }}
+          files: |
+            build/libs/!(*-sources).jar
+          changelog-file: CHANGELOG.md
+
+      # Only runs when you add CURSEFORGE_TOKEN (secret) and CURSEFORGE_ID (repository variable).
+      - name: Publish to CurseForge
+        if: env.CURSEFORGE_TOKEN != '' && vars.CURSEFORGE_ID != ''
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          curseforge-id: ${{ vars.CURSEFORGE_ID }}
+          curseforge-token: ${{ env.CURSEFORGE_TOKEN }}
+          files: |
+            build/libs/!(*-sources).jar
+          changelog-file: CHANGELOG.md
