@@ -2,7 +2,7 @@ package com.purpletasticman.galaxyclient;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.event.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.loader.api.FabricLoader;
@@ -63,6 +63,6 @@ public class GalaxyClient implements ClientModInitializer {
 
 	private static KeyMapping bind(String name, int key) {
 		return KeyMappingHelper.registerKeyMapping(
-				new KeyMapping("key.galaxyclient." + name, InputConstants.Type.KEYSYM, key, CATEGORY));
+				new KeyMapping("key.galaxyclient." + name, InputConstants.Type.KEYBOARD, key, CATEGORY));
 	}
 }
