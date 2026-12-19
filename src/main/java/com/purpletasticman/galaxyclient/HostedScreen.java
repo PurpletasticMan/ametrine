@@ -10,8 +10,8 @@ public class HostedScreen extends GalaxyTabScreen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
-		super.extractRenderState(g, mouseX, mouseY, delta);
+	public void extractRenderState(GuiGraphicsExtractor g) {
+		super.extractRenderState(g);
 		centered(g, "Public worlds that players host from their own PC will show up here.", 60, TEXT);
 		centered(g, "Nobody is hosting yet - the Galaxy relay isn't up.", 76, DIM);
 	}

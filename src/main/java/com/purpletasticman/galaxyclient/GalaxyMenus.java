@@ -10,9 +10,7 @@ import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -22,9 +20,6 @@ import java.util.Map;
 // Adds the Shop and Configuration buttons to the title and pause menus,
 // and the Servers / Featured / Hosted tabs to the multiplayer screen.
 public final class GalaxyMenus {
-	private static final Identifier SHOP_ICON = Identifier.fromNamespaceAndPath(GalaxyClient.MOD_ID, "textures/gui/shop.png");
-	private static final Identifier CONFIG_ICON = Identifier.fromNamespaceAndPath(GalaxyClient.MOD_ID, "textures/gui/config.png");
-
 	private GalaxyMenus() {
 	}
 
@@ -84,8 +79,8 @@ public final class GalaxyMenus {
 				.bounds(cx, by, 20, 20).tooltip(Tooltip.create(Component.literal("Galaxy Client settings"))).build());
 
 		ScreenEvents.afterExtract(screen).register((s, g) -> {
-			g.blit(RenderPipelines.GUI_TEXTURED, SHOP_ICON, sx + 2, by + 2, 0f, 0f, 16, 16, 16, 16);
-			g.blit(RenderPipelines.GUI_TEXTURED, CONFIG_ICON, cx + 2, by + 2, 0f, 0f, 16, 16, 16, 16);
+			Icons.draw(g, Icons.SHOP, sx + 2, by + 2);
+			Icons.draw(g, Icons.CONFIG, cx + 2, by + 2);
 		});
 	}
 }

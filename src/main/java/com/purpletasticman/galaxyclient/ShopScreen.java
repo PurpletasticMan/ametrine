@@ -15,8 +15,8 @@ public class ShopScreen extends GalaxyScreen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
-		super.extractRenderState(g, mouseX, mouseY, delta);
+	public void extractRenderState(GuiGraphicsExtractor g) {
+		super.extractRenderState(g);
 		centered(g, "GALAXY SHOP", 16, ACCENT);
 		centered(g, "Cosmetics are coming soon.", 60, TEXT);
 		centered(g, "Purple Coins and Amethyst will be used here.", 76, DIM);

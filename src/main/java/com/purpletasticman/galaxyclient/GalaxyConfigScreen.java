@@ -49,8 +49,8 @@ public class GalaxyConfigScreen extends GalaxyScreen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
-		super.extractRenderState(g, mouseX, mouseY, delta);
+	public void extractRenderState(GuiGraphicsExtractor g) {
+		super.extractRenderState(g);
 		centered(g, "GALAXY CLIENT", 16, ACCENT);
 		centered(g, "Blocked words: edit config/galaxyclient.json", 144, DIM);
 		centered(g, "Made by " + GalaxyClient.AUTHOR, 158, DIM);

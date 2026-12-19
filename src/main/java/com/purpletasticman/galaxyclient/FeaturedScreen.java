@@ -35,11 +35,11 @@ public class FeaturedScreen extends GalaxyTabScreen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor g) {
 		if (seenVersion != FeaturedList.version()) {
 			rebuildWidgets();
 		}
-		super.extractRenderState(g, mouseX, mouseY, delta);
+		super.extractRenderState(g);
 
 		var list = FeaturedList.entries();
 		int rows = Math.min(list.size(), Math.max(0, (this.height - 100) / 38));
