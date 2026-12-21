@@ -60,11 +60,9 @@ public final class GalaxyHud {
 			fpsStart = now;
 		}
 
-		if (config.hudEnabled) {
-			infoPanel(g, mc.font, config);
-			if (config.showKeystrokes) {
-				keystrokes(g, mc);
-			}
+		infoPanel(g, mc.font, config);
+		if (config.showKeystrokes) {
+			keystrokes(g, mc);
 		}
 		toasts(g, mc);
 	}
@@ -73,8 +71,10 @@ public final class GalaxyHud {
 		List<String> lines = new ArrayList<>();
 		List<Integer> colors = new ArrayList<>();
 
-		lines.add("GALAXY CLIENT");
-		colors.add(ACCENT);
+		if (config.showBranding) {
+			lines.add("GALAXY CLIENT");
+			colors.add(ACCENT);
+		}
 		if (config.showFps) {
 			lines.add("FPS  " + fps);
 			colors.add(TEXT);
@@ -83,12 +83,17 @@ public final class GalaxyHud {
 			lines.add("REC  " + ClipMarkers.formatElapsed());
 			colors.add(REC);
 		}
-		if (config.streamerMode) {
+		if (config.streamerMode && config.showStreamBadge) {
 			lines.add("STREAM SAFE  (" + StreamSafe.hiddenCount() + " hidden)");
 			colors.add(ACCENT);
 		}
-		lines.add("by " + GalaxyClient.AUTHOR);
-		colors.add(DIM);
+		if (config.showBranding) {
+			lines.add("by " + GalaxyClient.AUTHOR);
+			colors.add(DIM);
+		}
+		if (lines.isEmpty()) {
+			return;
+		}
 
 		int widest = 0;
 		for (var line : lines) {

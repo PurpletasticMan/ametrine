@@ -19,16 +19,17 @@ public class GalaxyConfigScreen extends GalaxyScreen {
 		int left = this.width / 2 - 154;
 		int right = this.width / 2 + 4;
 
-		toggle(left, 40, "Galaxy HUD", () -> c.hudEnabled, v -> c.hudEnabled = v);
+		toggle(left, 40, "Galaxy label", () -> c.showBranding, v -> c.showBranding = v);
 		toggle(left, 64, "FPS", () -> c.showFps, v -> c.showFps = v);
 		toggle(left, 88, "Recording timer", () -> c.showRecordingTimer, v -> c.showRecordingTimer = v);
 		toggle(left, 112, "Keystrokes", () -> c.showKeystrokes, v -> c.showKeystrokes = v);
+		toggle(left, 136, "Messages on screen", () -> c.showToasts, v -> c.showToasts = v);
 
-		toggle(right, 40, "Messages on screen", () -> c.showToasts, v -> c.showToasts = v);
-		toggle(right, 64, "Streamer Mode", () -> c.streamerMode, v -> {
+		toggle(right, 40, "Streamer Mode", () -> c.streamerMode, v -> {
 			c.streamerMode = v;
 			StreamSafe.resetHiddenCount();
 		});
+		toggle(right, 64, "Streamer badge", () -> c.showStreamBadge, v -> c.showStreamBadge = v);
 		toggle(right, 88, "Hide private chat", () -> c.hideWhispers, v -> c.hideWhispers = v);
 		toggle(right, 112, "Hide IP addresses", () -> c.hideIpAddresses, v -> c.hideIpAddresses = v);
 
@@ -52,7 +53,7 @@ public class GalaxyConfigScreen extends GalaxyScreen {
 	public void extractRenderState(GuiGraphicsExtractor g) {
 		super.extractRenderState(g);
 		centered(g, "GALAXY CLIENT", 16, ACCENT);
-		centered(g, "Blocked words: edit config/galaxyclient.json", 144, DIM);
-		centered(g, "Made by " + GalaxyClient.AUTHOR, 158, DIM);
+		centered(g, "Everything starts hidden. Blocked words: config/galaxyclient.json", 164, DIM);
+		centered(g, "Made by " + GalaxyClient.AUTHOR, 178, DIM);
 	}
 }

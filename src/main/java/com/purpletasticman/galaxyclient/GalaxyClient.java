@@ -42,9 +42,13 @@ public class GalaxyClient implements ClientModInitializer {
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (hudKey.consumeClick()) {
-				config.hudEnabled = !config.hudEnabled;
+				boolean anyOn = config.showFps || config.showRecordingTimer || config.showKeystrokes || config.showBranding;
+				config.showFps = !anyOn;
+				config.showRecordingTimer = !anyOn;
+				config.showKeystrokes = !anyOn;
+				config.showBranding = false;
 				config.save();
-				GalaxyHud.toast("HUD " + (config.hudEnabled ? "on" : "off"));
+				GalaxyHud.toast("HUD " + (anyOn ? "off" : "on"));
 			}
 			while (streamerKey.consumeClick()) {
 				config.streamerMode = !config.streamerMode;

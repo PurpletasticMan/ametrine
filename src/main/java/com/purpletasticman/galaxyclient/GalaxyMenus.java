@@ -73,8 +73,8 @@ public final class GalaxyMenus {
 		final int cx = configX;
 		final int by = y;
 
-		widgets.add(Button.builder(Component.empty(), b -> client.gui.setScreen(new ShopScreen(screen)))
-				.bounds(sx, by, 20, 20).tooltip(Tooltip.create(Component.literal("Galaxy Shop"))).build());
+		widgets.add(Button.builder(Component.empty(), b -> client.gui.setScreen(new StoreScreen(screen)))
+				.bounds(sx, by, 20, 20).tooltip(Tooltip.create(Component.literal("Galaxy Store"))).build());
 		widgets.add(Button.builder(Component.empty(), b -> client.gui.setScreen(new GalaxyConfigScreen(screen)))
 				.bounds(cx, by, 20, 20).tooltip(Tooltip.create(Component.literal("Galaxy Client settings"))).build());
 

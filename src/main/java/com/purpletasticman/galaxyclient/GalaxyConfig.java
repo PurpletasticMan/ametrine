@@ -12,13 +12,18 @@ import java.util.List;
 
 public final class GalaxyConfig {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+	private static final int CURRENT_VERSION = 2;
 	private static GalaxyConfig instance;
 
-	public boolean hudEnabled = false;
-	public boolean showFps = true;
-	public boolean showRecordingTimer = true;
-	public boolean showKeystrokes = true;
-	public boolean showToasts = true;
+	public int configVersion = CURRENT_VERSION;
+
+	// everything on screen starts hidden, the player turns on what they want
+	public boolean showBranding = false;
+	public boolean showFps = false;
+	public boolean showRecordingTimer = false;
+	public boolean showKeystrokes = false;
+	public boolean showStreamBadge = false;
+	public boolean showToasts = true; // only appear after you press a Galaxy key
 
 	public boolean streamerMode = false;
 	public boolean hideWhispers = true;
@@ -47,6 +52,16 @@ public final class GalaxyConfig {
 				if (loaded != null) {
 					if (loaded.blockedWords == null) {
 						loaded.blockedWords = new ArrayList<>();
+					}
+					if (loaded.configVersion < CURRENT_VERSION) {
+						// older files had the HUD switched on, start clean
+						loaded.showBranding = false;
+						loaded.showFps = false;
+						loaded.showRecordingTimer = false;
+						loaded.showKeystrokes = false;
+						loaded.showStreamBadge = false;
+						loaded.configVersion = CURRENT_VERSION;
+						loaded.save();
 					}
 					return loaded;
 				}
