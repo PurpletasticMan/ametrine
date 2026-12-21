@@ -15,6 +15,7 @@ public class StoreScreen extends GalaxyScreen {
 	private int page;
 	private int seenVersion = -1;
 	private StoreItem selected;
+	private Button previewButton;
 
 	public StoreScreen(Screen parent) {
 		super(Component.literal("Galaxy Store"), parent);
@@ -69,7 +70,10 @@ public class StoreScreen extends GalaxyScreen {
 			var item = list.get(start + k);
 			int x = this.width / 2 - 156 + (k % 2) * 162;
 			int y = 52 + (k / 2) * 38;
-			addRenderableWidget(Button.builder(Component.literal(item.rarityCode() + item.name), b -> selected = item)
+			addRenderableWidget(Button.builder(Component.literal(item.rarityCode() + item.name), b -> {
+						selected = item;
+						updatePreviewButton();
+					})
 					.bounds(x, y, 150, 20).build());
 		}
 
@@ -90,11 +94,26 @@ public class StoreScreen extends GalaxyScreen {
 			addRenderableWidget(next);
 		}
 
+		previewButton = Button.builder(Component.literal("Preview"), b -> {
+			var emote = selected == null ? null : EmoteLibrary.forItem(selected.id);
+			if (emote != null) {
+				this.minecraft.gui.setScreen(new EmotePreviewScreen(this, emote));
+			}
+		}).bounds(this.width / 2 + 56, this.height - 108, 100, 20).build();
+		addRenderableWidget(previewButton);
+		updatePreviewButton();
+
 		// buying needs the player signed in, which comes in the next update
 		var buy = Button.builder(Component.literal("Buy"), b -> { })
 				.bounds(this.width / 2 + 56, this.height - 84, 100, 20).build();
 		buy.active = false;
 		addRenderableWidget(buy);
+	}
+
+	private void updatePreviewButton() {
+		if (previewButton != null) {
+			previewButton.active = selected != null && EmoteLibrary.forItem(selected.id) != null;
+		}
 	}
 
 	@Override

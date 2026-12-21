@@ -33,6 +33,7 @@ public class GalaxyClient implements ClientModInitializer {
 		var streamerKey = bind("toggle_streamer", InputConstants.KEY_K);
 		var markerKey = bind("clip_marker", InputConstants.KEY_J);
 		var resetKey = bind("reset_timer", -1); // not bound until the player picks a key
+		var emoteKey = bind("emote_menu", InputConstants.KEY_R);
 
 		GalaxyHud.register();
 		GalaxyMenus.register();
@@ -58,6 +59,9 @@ public class GalaxyClient implements ClientModInitializer {
 			}
 			while (markerKey.consumeClick()) {
 				GalaxyHud.toast("Marker saved at " + ClipMarkers.addMarker());
+			}
+			while (emoteKey.consumeClick()) {
+				client.gui.setScreen(new EmoteScreen(null));
 			}
 			while (resetKey.consumeClick()) {
 				ClipMarkers.resetTimer();

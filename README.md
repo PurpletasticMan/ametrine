@@ -7,6 +7,7 @@ A purple client mod for Minecraft (Fabric) made for streamers and content creato
 - Nothing is shown on screen until you turn it on in the Configuration screen, including the Galaxy label.
 - **Galaxy HUD** (H): FPS, a recording timer and WASD/space keystrokes in a purple panel. H switches them all on or off.
 - **Streamer Mode** (K): hides private messages, IP addresses and any words you list in the config, so they never show up on stream.
+- **Emotes** (R): opens the emote menu, pick one to see a preview.
 - **Clip markers** (J): saves a timestamp to `galaxyclient/clip-markers.txt` so you can find the good parts when editing.
 - **Reset timer**: no default key, set one in Controls when you want the timer to start from zero.
 

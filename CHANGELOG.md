@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.1
+- Emotes can be added straight from Blockbench exports, listed in emotes/index.json with their own speed and loop setting.
+- New emotes: Dab, The Shuffle, Balloon Head.
+
+## 0.4.0
+- Store is connected to the Supabase project.
+- Emote menu on R and an animated emote preview (also from the Store).
+
 ## 0.3.0
 - The Store is the main screen: Cosmetics, Emotes and Redeem Code tabs, balances at the top, items with rarity and prices.
 - Store items come from a Supabase table (see backend/), with a preview list until it is connected.
