@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0
+- Emotes now play on your character in the world (R, pick one, F5 to see yourself, move to stop).
+- The emote preview shows your own player model when you are in a world.
+- Featured servers come from the featured_servers table in Supabase and can be joined from the tab.
+
 ## 0.4.1
 - Emotes can be added straight from Blockbench exports, listed in emotes/index.json with their own speed and loop setting.
 - New emotes: Dab, The Shuffle, Balloon Head.

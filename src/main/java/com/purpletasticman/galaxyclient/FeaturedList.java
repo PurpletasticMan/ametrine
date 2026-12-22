@@ -11,12 +11,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
-// The featured server list. It comes from featured.json in the GitHub repo,
-// so only whoever can edit that file (PurpletasticMan) can change it.
+// The featured server list. It is the featured_servers table in Supabase,
+// so only whoever can edit that table (the owner) can change it.
 public final class FeaturedList {
-	public static final String URL =
-			"https://raw.githubusercontent.com/PurpletasticMan/galaxy-client/main/featured.json";
-
 	public static class Entry {
 		public String name;
 		public String address;
@@ -24,17 +21,14 @@ public final class FeaturedList {
 		public boolean promoted;
 	}
 
-	private static class Feed {
-		List<Entry> servers;
-	}
-
 	private static final Gson GSON = new Gson();
 	private static final HttpClient CLIENT = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(8)).build();
 	private static final AtomicInteger version = new AtomicInteger();
 
 	private static volatile List<Entry> entries = List.of();
-	private static volatile String status = "idle";
+	private static volatile String status = "idle"; // idle, loading, ok, failed
 	private static volatile long loadedAt;
+	private static volatile String error = "";
 
 	private FeaturedList() {
 	}
@@ -45,6 +39,10 @@ public final class FeaturedList {
 
 	public static String status() {
 		return status;
+	}
+
+	public static String error() {
+		return error;
 	}
 
 	public static int version() {
@@ -59,23 +57,35 @@ public final class FeaturedList {
 		if (!force && status.equals("ok") && now - loadedAt < 60_000) {
 			return;
 		}
-		status = "loading";
+		if (!force && status.equals("failed") && now - loadedAt < 15_000) {
+			return;
+		}
 
-		var request = HttpRequest.newBuilder(URI.create(URL))
+		if (!Backend.configured()) {
+			entries = List.of();
+			status = "ok";
+			loadedAt = now;
+			version.incrementAndGet();
+			return;
+		}
+
+		status = "loading";
+		var uri = URI.create(Backend.URL + "/rest/v1/featured_servers?select=name,address,description,promoted&order=sort.asc");
+		var request = HttpRequest.newBuilder(uri)
 				.timeout(Duration.ofSeconds(10))
-				.header("User-Agent", "GalaxyClient")
+				.header("apikey", Backend.ANON_KEY)
 				.GET().build();
 
 		CLIENT.sendAsync(request, HttpResponse.BodyHandlers.ofString()).thenAccept(response -> {
 			if (response.statusCode() != 200) {
-				fail();
+				fail("HTTP " + response.statusCode() + " " + response.body());
 				return;
 			}
 			try {
-				var feed = GSON.fromJson(response.body(), Feed.class);
+				var parsed = GSON.fromJson(response.body(), Entry[].class);
 				List<Entry> clean = new ArrayList<>();
-				if (feed != null && feed.servers != null) {
-					for (var e : feed.servers) {
+				if (parsed != null) {
+					for (var e : parsed) {
 						if (e != null && e.name != null && !e.name.isBlank() && e.address != null && !e.address.isBlank()) {
 							if (e.description == null) {
 								e.description = "";
@@ -89,18 +99,23 @@ public final class FeaturedList {
 				}
 				entries = clean;
 				loadedAt = System.currentTimeMillis();
+				error = "";
 				status = "ok";
 				version.incrementAndGet();
 			} catch (Exception e) {
-				fail();
+				fail("bad data: " + e.getMessage());
 			}
-		}).exceptionally(error -> {
-			fail();
+		}).exceptionally(problem -> {
+			var cause = problem.getCause() != null ? problem.getCause() : problem;
+			fail(cause.getClass().getSimpleName() + " " + cause.getMessage());
 			return null;
 		});
 	}
 
-	private static void fail() {
+	private static void fail(String why) {
+		GalaxyClient.LOGGER.warn("Featured request failed: {}", why);
+		error = why == null ? "unknown" : why;
+		loadedAt = System.currentTimeMillis();
 		status = "failed";
 		version.incrementAndGet();
 	}

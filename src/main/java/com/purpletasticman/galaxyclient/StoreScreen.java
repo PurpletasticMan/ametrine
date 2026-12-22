@@ -57,6 +57,12 @@ public class StoreScreen extends GalaxyScreen {
 
 		if (tab < 2) {
 			buildItems();
+			if (Catalog.status().equals("failed")) {
+				addRenderableWidget(Button.builder(Component.literal("Retry"), b -> {
+					Catalog.refresh(true);
+					rebuildWidgets();
+				}).bounds(this.width / 2 - 50, 110, 100, 20).build());
+			}
 		}
 		addBackButton("Back");
 	}
@@ -145,11 +151,15 @@ public class StoreScreen extends GalaxyScreen {
 
 		if (list.isEmpty()) {
 			String text = switch (Catalog.status()) {
-				case "failed" -> "Couldn't load the store. Check your connection.";
+				case "failed" -> "Couldn't load the store.";
 				case "loading", "idle" -> "Loading the store...";
 				default -> "Nothing here yet.";
 			};
 			centered(g, text, 70, TEXT);
+			if (Catalog.status().equals("failed")) {
+				String why = Catalog.error().replace('\n', ' ');
+				centered(g, why.length() > 70 ? why.substring(0, 70) + "..." : why, 86, DIM);
+			}
 		}
 
 		int left = this.width / 2 - 156;

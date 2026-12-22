@@ -15,12 +15,25 @@ public class EmoteScreen extends GalaxyScreen {
 	protected void init() {
 		int i = 0;
 		for (var emote : EmoteLibrary.all().values()) {
-			int x = this.width / 2 - 166 + (i % 3) * 112;
-			int y = 44 + (i / 3) * 24;
-			addRenderableWidget(Button.builder(Component.literal(emote.name), b -> this.minecraft.gui.setScreen(new EmotePreviewScreen(this, emote)))
-					.bounds(x, y, 108, 20).build());
+			int x = this.width / 2 - 160 + (i % 2) * 164;
+			int y = 44 + (i / 2) * 24;
+			addRenderableWidget(Button.builder(Component.literal(emote.name), b -> {
+				EmotePlayer.play(emote);
+				this.minecraft.gui.setScreen(null);
+				GalaxyHud.toast(emote.name + " - press F5 to see yourself, move to stop");
+			}).bounds(x, y, 100, 20).build());
+			addRenderableWidget(Button.builder(Component.literal("Preview"), b -> this.minecraft.gui.setScreen(new EmotePreviewScreen(this, emote)))
+					.bounds(x + 102, y, 56, 20).build());
 			i++;
 		}
+
+		var stop = Button.builder(Component.literal("Stop emote"), b -> {
+			EmotePlayer.stop();
+			rebuildWidgets();
+		}).bounds(this.width / 2 - 100, this.height - 52, 200, 20).build();
+		stop.active = EmotePlayer.active();
+		addRenderableWidget(stop);
+
 		addBackButton("Close");
 	}
 
@@ -28,7 +41,6 @@ public class EmoteScreen extends GalaxyScreen {
 	public void extractRenderState(GuiGraphicsExtractor g) {
 		super.extractRenderState(g);
 		centered(g, "EMOTES", 14, ACCENT);
-		centered(g, "Pick one to preview it.", 28, DIM);
-		centered(g, "Playing them on your character in the world comes in a later update.", this.height - 44, DIM);
+		centered(g, "Click a name to play it on your character, or Preview to watch it first.", 28, DIM);
 	}
 }

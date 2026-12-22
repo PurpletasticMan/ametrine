@@ -21,6 +21,7 @@ public final class Catalog {
 	private static volatile List<StoreItem> items = List.of();
 	private static volatile String status = "idle"; // idle, loading, ok, preview, failed
 	private static volatile long loadedAt;
+	private static volatile String error = "";
 
 	private Catalog() {
 	}
@@ -37,12 +38,20 @@ public final class Catalog {
 		return version.get();
 	}
 
+	public static String error() {
+		return error;
+	}
+
 	public static void refresh(boolean force) {
 		long now = System.currentTimeMillis();
 		if (status.equals("loading")) {
 			return;
 		}
 		if (!force && (status.equals("ok") || status.equals("preview")) && now - loadedAt < 60_000) {
+			return;
+		}
+		// after a failure wait a bit, otherwise the screen would ask again every time it redraws
+		if (!force && status.equals("failed") && now - loadedAt < 15_000) {
 			return;
 		}
 
@@ -60,12 +69,11 @@ public final class Catalog {
 		var request = HttpRequest.newBuilder(uri)
 				.timeout(Duration.ofSeconds(10))
 				.header("apikey", Backend.ANON_KEY)
-				.header("Authorization", "Bearer " + Backend.ANON_KEY)
 				.GET().build();
 
 		CLIENT.sendAsync(request, HttpResponse.BodyHandlers.ofString()).thenAccept(response -> {
 			if (response.statusCode() != 200) {
-				fail();
+				fail("HTTP " + response.statusCode() + " " + response.body());
 				return;
 			}
 			try {
@@ -85,16 +93,21 @@ public final class Catalog {
 				loadedAt = System.currentTimeMillis();
 				status = "ok";
 				version.incrementAndGet();
+				error = "";
 			} catch (Exception e) {
-				fail();
+				fail("bad data: " + e.getMessage());
 			}
-		}).exceptionally(error -> {
-			fail();
+		}).exceptionally(problem -> {
+			var cause = problem.getCause() != null ? problem.getCause() : problem;
+			fail(cause.getClass().getSimpleName() + " " + cause.getMessage());
 			return null;
 		});
 	}
 
-	private static void fail() {
+	private static void fail(String why) {
+		GalaxyClient.LOGGER.warn("Store request failed: {}", why);
+		error = why == null ? "unknown" : why;
+		loadedAt = System.currentTimeMillis();
 		status = "failed";
 		version.incrementAndGet();
 	}

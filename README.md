@@ -7,7 +7,7 @@ A purple client mod for Minecraft (Fabric) made for streamers and content creato
 - Nothing is shown on screen until you turn it on in the Configuration screen, including the Galaxy label.
 - **Galaxy HUD** (H): FPS, a recording timer and WASD/space keystrokes in a purple panel. H switches them all on or off.
 - **Streamer Mode** (K): hides private messages, IP addresses and any words you list in the config, so they never show up on stream.
-- **Emotes** (R): opens the emote menu, pick one to see a preview.
+- **Emotes** (R): opens the emote menu. Click an emote to play it on your character (F5 to see yourself, move to stop), or Preview to watch it first.
 - **Clip markers** (J): saves a timestamp to `galaxyclient/clip-markers.txt` so you can find the good parts when editing.
 - **Reset timer**: no default key, set one in Controls when you want the timer to start from zero.
 
@@ -22,15 +22,7 @@ Items are read from Supabase, see `backend/README.md` for the setup. Until `Back
 
 - The title screen and pause menu get a Store button and a Configuration button next to the other small icons.
 - The multiplayer screen has three tabs: Servers (the normal list), Featured and Hosted.
-- **Featured** reads `featured.json` from this repo, so only people who can edit the repo can change it. Add entries like this and commit:
-
-      {
-        "servers": [
-          { "name": "My Server", "address": "play.example.com", "description": "Survival with friends", "promoted": true }
-        ]
-      }
-
-  Entries with `"promoted": true` show a [Promoted] tag. Clicking an entry copies its address.
+- **Featured** reads the `featured_servers` table in Supabase, so only the project owner can change it. Click a server to join, or use Copy IP. Add servers in Supabase: Table Editor > `featured_servers` > Insert row (name, address, description, promoted, sort). Lower `sort` shows first, `promoted` adds the [Promoted] tag.
 - **Hosted** is a placeholder until there is a relay for worlds hosted from players' PCs.
 
 ## Config

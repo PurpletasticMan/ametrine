@@ -42,6 +42,7 @@ public class GalaxyClient implements ClientModInitializer {
 		ClientReceiveMessageEvents.ALLOW_CHAT.register((message, signed, sender, params, time) -> !StreamSafe.shouldHide(message));
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
+			EmotePlayer.tick(client);
 			while (hudKey.consumeClick()) {
 				boolean anyOn = config.showFps || config.showRecordingTimer || config.showKeystrokes || config.showBranding;
 				config.showFps = !anyOn;

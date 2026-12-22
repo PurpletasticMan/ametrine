@@ -21,5 +21,11 @@
     "minecraft": "~26.4",
     "java": ">=25",
     "fabric-api": "*"
-  }
+  },
+  "mixins": [
+    {
+      "config": "galaxyclient.mixins.json",
+      "environment": "client"
+    }
+  ]
 }
