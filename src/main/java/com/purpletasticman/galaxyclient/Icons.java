@@ -42,15 +42,60 @@ public final class Icons {
 		"................"
 	};
 
+	public static final String[] GEM = {
+		"................",
+		".....EEEEEE.....",
+		"....EWWFFFFE....",
+		"...EWWFFFFFME...",
+		"..EEEEEEEEEEEE..",
+		"..EWFFFFFFFFME..",
+		"..EFFFFFFFFMME..",
+		"...EFFFFFFMME...",
+		"....EFFFFMME....",
+		".....EFFFMME....",
+		"......EFMME.....",
+		".......EME......",
+		"........E.......",
+		"................",
+		"................",
+		"................"
+	};
+
+	public static final String[] COIN8 = {
+		"..EEEE..",
+		".EFFFFE.",
+		"EFFWWFME",
+		"EFWWWWME",
+		"EFFWWFME",
+		"EFFFFMME",
+		".EMMMME.",
+		"..EEEE.."
+	};
+
+	public static final String[] GEM8 = {
+		"..EEEE..",
+		".EWFFFE.",
+		"EWFFFMME",
+		"EEEEEEEE",
+		".EFFFME.",
+		"..EFFE..",
+		"...EME..",
+		"....E..."
+	};
+
 	private Icons() {
 	}
 
 	public static void draw(GuiGraphicsExtractor g, String[] icon, int x, int y) {
+		draw(g, icon, x, y, 1);
+	}
+
+	public static void draw(GuiGraphicsExtractor g, String[] icon, int x, int y, int scale) {
 		for (int row = 0; row < icon.length; row++) {
 			for (int col = 0; col < icon[row].length(); col++) {
 				int color = color(icon[row].charAt(col));
 				if (color != 0) {
-					g.fill(x + col, y + row, x + col + 1, y + row + 1, color);
+					g.fill(x + col * scale, y + row * scale, x + (col + 1) * scale, y + (row + 1) * scale, color);
 				}
 			}
 		}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0
+- New Store layout: your player on the left, tabs and a card grid on the right, items grouped in sections, scrolling.
+- Item pictures: drop a 32x32 png in assets/galaxyclient/textures/store/<id>.png, emotes get a tiny animated figure.
+- Multiplayer: first tab is now Favourites, Featured looks like the normal server list and has Join / Add to Favourites.
+
 ## 0.5.0
 - Emotes now play on your character in the world (R, pick one, F5 to see yourself, move to stop).
 - The emote preview shows your own player model when you are in a world.

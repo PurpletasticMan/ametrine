@@ -10,6 +10,12 @@ public class HostedScreen extends GalaxyTabScreen {
 	}
 
 	@Override
+	protected void init() {
+		super.init();
+		addBackButton("Back");
+	}
+
+	@Override
 	public void extractRenderState(GuiGraphicsExtractor g) {
 		super.extractRenderState(g);
 		centered(g, "Public worlds that players host from their own PC will show up here.", 60, TEXT);

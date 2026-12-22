@@ -9,14 +9,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class Tabs {
-	private static final String[] NAMES = {"Servers", "Featured", "Hosted"};
+	private static final String[] NAMES = {"Favourites", "Featured", "Hosted"};
 
 	private Tabs() {
 	}
 
 	// The current tab is greyed out so it's clear where you are
 	public static List<Button> build(Screen multiplayer, int screenWidth, int active) {
-		int w = 72;
+		int w = 80;
 		int gap = 4;
 		int x = screenWidth / 2 - (NAMES.length * w + (NAMES.length - 1) * gap) / 2;
 

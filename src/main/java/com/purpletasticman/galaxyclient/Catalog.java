@@ -65,7 +65,7 @@ public final class Catalog {
 
 		status = "loading";
 		var uri = URI.create(Backend.URL + "/rest/v1/store_items"
-				+ "?select=id,name,kind,description,price,currency,rarity&active=eq.true&order=sort.asc");
+				+ "?select=*&active=eq.true&order=sort.asc");
 		var request = HttpRequest.newBuilder(uri)
 				.timeout(Duration.ofSeconds(10))
 				.header("apikey", Backend.ANON_KEY)
@@ -114,12 +114,12 @@ public final class Catalog {
 
 	private static List<StoreItem> preview() {
 		return List.of(
-				new StoreItem("preview_halo", "Purple Halo", "cosmetic", "A soft glowing ring above your head.", 100, "purple_coins", "common"),
-				new StoreItem("preview_cape", "Galaxy Cape", "cosmetic", "A cape with a slow moving star field.", 300, "purple_coins", "rare"),
-				new StoreItem("preview_wings", "Star Wings", "cosmetic", "Crystal wings that sparkle when you move.", 25, "amethyst", "epic"),
-				new StoreItem("preview_thumbs", "Thumbs Up", "emote", "A quick thumbs up.", 50, "purple_coins", "common"),
-				new StoreItem("preview_spin", "Galaxy Spin", "emote", "Spin with a trail of stars.", 150, "purple_coins", "rare"),
-				new StoreItem("preview_pose", "Star Pose", "emote", "Strike a pose in a burst of light.", 10, "amethyst", "legendary")
+				new StoreItem("preview_halo", "Purple Halo", "cosmetic", "Hats", "A soft glowing ring above your head.", 100, "purple_coins", "common"),
+				new StoreItem("preview_cape", "Galaxy Cape", "cosmetic", "Capes", "A cape with a slow moving star field.", 300, "purple_coins", "rare"),
+				new StoreItem("preview_wings", "Star Wings", "cosmetic", "Wings", "Crystal wings that sparkle when you move.", 25, "amethyst", "epic"),
+				new StoreItem("preview_thumbs", "Thumbs Up", "emote", "Gestures", "A quick thumbs up.", 50, "purple_coins", "common"),
+				new StoreItem("preview_spin", "Galaxy Spin", "emote", "Dances", "Spin with a trail of stars.", 150, "purple_coins", "rare"),
+				new StoreItem("preview_pose", "Star Pose", "emote", "Dances", "Strike a pose in a burst of light.", 10, "amethyst", "legendary")
 		);
 	}
 }

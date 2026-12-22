@@ -17,6 +17,5 @@ public abstract class GalaxyTabScreen extends GalaxyScreen {
 		for (var button : Tabs.build(parent, this.width, tab)) {
 			addRenderableWidget(button);
 		}
-		addBackButton("Back");
 	}
 }

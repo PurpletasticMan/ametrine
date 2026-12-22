@@ -37,6 +37,10 @@ public final class EmotePlayer {
 		}
 	}
 
+	public static boolean previewing() {
+		return current != null && preview;
+	}
+
 	public static boolean active() {
 		return current != null && !preview;
 	}

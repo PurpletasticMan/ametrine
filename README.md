@@ -18,6 +18,12 @@ Keys can be changed in Options > Controls > Key Binds.
 The Store (button on the title screen and pause menu) has Cosmetics, Emotes and Redeem Code tabs.
 Items are read from Supabase, see `backend/README.md` for the setup. Until `Backend.java` is filled in it shows a small preview list.
 
+## Store items
+
+Items live in the `store_items` table in Supabase (`section` groups them under a heading, `badge` shows a small tag like NEW).
+Run `backend/store_sections.sql` once to add those two columns.
+A card picture is optional: put a 32x32 png at `src/main/resources/assets/galaxyclient/textures/store/<item id>.png`.
+
 ## Menus
 
 - The title screen and pause menu get a Store button and a Configuration button next to the other small icons.

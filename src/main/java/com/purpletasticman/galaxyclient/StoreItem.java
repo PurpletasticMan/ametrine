@@ -8,11 +8,14 @@ public class StoreItem {
 	public int price;
 	public String currency = "purple_coins";
 	public String rarity = "common";
+	public String section = "General";
+	public String badge = "";
 
 	public StoreItem() {
 	}
 
-	public StoreItem(String id, String name, String kind, String description, int price, String currency, String rarity) {
+	public StoreItem(String id, String name, String kind, String section, String description, int price, String currency, String rarity) {
+		this.section = section;
 		this.id = id;
 		this.name = name;
 		this.kind = kind;
@@ -20,6 +23,24 @@ public class StoreItem {
 		this.price = price;
 		this.currency = currency;
 		this.rarity = rarity;
+	}
+
+	public boolean isEmote() {
+		return "emote".equals(kind);
+	}
+
+	public String sectionName() {
+		return section == null || section.isBlank() ? "General" : section;
+	}
+
+	// colour of the strip along the bottom of the card
+	public int barColor() {
+		return switch (rarity == null ? "common" : rarity) {
+			case "rare" -> 0xFF3A86FF;
+			case "epic" -> 0xFFE056FD;
+			case "legendary" -> 0xFFFFB703;
+			default -> 0xFF9D4EDD;
+		};
 	}
 
 	public boolean isAmethyst() {
