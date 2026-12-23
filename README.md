@@ -10,7 +10,7 @@ Hides things you don't want on stream: private messages, IP addresses, and any w
 Clip markers (J)
 Press a key while you stream or record and the time is saved to `ametrine/clip-markers.txt`. When you edit later you can jump straight to the good parts.
 
-Galaxy HUD (H)
+Ametrine HUD (H)
 FPS, a recording timer and WASD/space keystrokes in a purple panel. Every part is off by default and switched on one by one in the settings.
 
 Emotes (R)
@@ -34,3 +34,4 @@ Settings
 Click the gear button on the title screen or pause menu. Blocked words for Streamer Mode go in `config/ametrine.json`. All keys can be changed under Options > Controls.
 
 A LOT PLANNED FOR THIS MOD!
+
