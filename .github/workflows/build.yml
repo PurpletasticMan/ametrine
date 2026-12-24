@@ -1,4 +1,4 @@
-# Galaxy Client by PurpletasticMan
+# Ametrine by PurpletasticMan
 # Builds the mod on every push and pull request and uploads the jar as an artifact.
 name: build
 
@@ -36,7 +36,7 @@ jobs:
       - name: Upload the mod jar
         uses: actions/upload-artifact@v4
         with:
-          name: galaxy-client-jar
+          name: ametrine-jar
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar

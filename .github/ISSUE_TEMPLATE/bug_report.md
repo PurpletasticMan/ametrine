@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Something in Galaxy Client isn't working
+about: Something in Ametrine isn't working
 labels: bug
 ---
 
@@ -13,7 +13,7 @@ labels: bug
 2.
 
 **Versions**
-- Galaxy Client:
+- Ametrine:
 - Minecraft: 26.4
 - Fabric Loader:
 - Fabric API:
