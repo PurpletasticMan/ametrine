@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "id": "galaxyclient",
+  "id": "ametrine",
   "version": "${version}",
-  "name": "Galaxy Client",
-  "description": "A purple, streamer- and content-creator-friendly client mod by PurpletasticMan. Streamer Mode hides private chat, IP addresses and blocked words, clip markers make editing easier, and a clean galaxy-themed HUD shows FPS, a recording timer and keystrokes.",
+  "name": "Ametrine",
+  "description": "A client mod for streamers, content creators and just normal people!",
   "authors": [
     "PurpletasticMan"
   ],
   "contributors": [],
   "license": "MIT",
-  "icon": "assets/galaxyclient/icon.png",
+  "icon": "assets/ametrine/icon.png",
   "environment": "client",
   "entrypoints": {
     "client": [
-      "com.purpletasticman.galaxyclient.GalaxyClient"
+      "com.purpletasticman.ametrine.AmetrineClient"
     ]
   },
   "depends": {
@@ -24,8 +24,13 @@
   },
   "mixins": [
     {
-      "config": "galaxyclient.mixins.json",
+      "config": "ametrine.mixins.json",
       "environment": "client"
     }
-  ]
+  ],
+  "contact": {
+    "homepage": "https://github.com/PurpletasticMan/Ametrine",
+    "sources": "https://github.com/PurpletasticMan/Ametrine",
+    "issues": "https://github.com/PurpletasticMan/Ametrine/issues"
+  }
 }
