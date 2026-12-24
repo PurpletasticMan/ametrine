@@ -1,0 +1,11 @@
+{
+	"required": false,
+	"package": "com.purpletasticman.ametrine.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"PlayerModelMixin"
+	],
+	"injectors": {
+		"defaultRequire": 0
+	}
+}

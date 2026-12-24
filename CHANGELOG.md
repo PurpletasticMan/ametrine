@@ -1,8 +1,17 @@
 # Changelog
 
+## 0.7.0
+- The mod is now called Ametrine, the Store is now the Wardrobe.
+- New Wardrobe layout: player preview, card grid with six rarities, search, sort, section list with icons.
+- Purple Coins and Ametrine are real: buying and codes run on the account service, checked through the Minecraft login.
+- Codes can give currency, cosmetics and emotes.
+- Previews use their own copy of your player, an emote shown in a menu no longer plays on your character, and the title screen shows your skin too.
+- Link your Discord account in the settings for the Discord Aura.
+- Capes and the Ametrine Hat added to the Wardrobe.
+
 ## 0.6.0
 - New Store layout: your player on the left, tabs and a card grid on the right, items grouped in sections, scrolling.
-- Item pictures: drop a 32x32 png in assets/galaxyclient/textures/store/<id>.png, emotes get a tiny animated figure.
+- Item pictures: drop a 32x32 png in assets/ametrine/textures/store/<id>.png, emotes get a tiny animated figure.
 - Multiplayer: first tab is now Favourites, Featured looks like the normal server list and has Join / Add to Favourites.
 
 ## 0.5.0
@@ -21,16 +30,16 @@
 ## 0.3.0
 - The Store is the main screen: Cosmetics, Emotes and Redeem Code tabs, balances at the top, items with rarity and prices.
 - Store items come from a Supabase table (see backend/), with a preview list until it is connected.
-- The whole HUD, including the Galaxy label, is hidden until it is switched on in settings.
+- The whole HUD, including the Ametrine label, is hidden until it is switched on in settings.
 
 ## 0.2.0
-- Everything is off by default, turn things on in the new Galaxy Client settings screen.
+- Everything is off by default, turn things on in the new Ametrine settings screen.
 - New Shop and Configuration buttons on the title screen and pause menu.
 - Multiplayer screen tabs: Servers, Featured (list comes from featured.json) and Hosted (placeholder).
 - New icon.
 
 ## 0.1.0
-- First release of Galaxy Client by PurpletasticMan.
-- Purple galaxy HUD: FPS, recording timer, WASD + space keystrokes, toasts.
+- First release of Ametrine by PurpletasticMan.
+- Purple HUD: FPS, recording timer, WASD + space keystrokes, toasts.
 - Streamer Mode: hides private messages, IP addresses and your own blocked words from chat.
-- Clip markers: press a key while streaming or recording and get timestamps saved to `galaxyclient/clip-markers.txt`.
+- Clip markers: press a key while streaming or recording and get timestamps saved to `ametrine/clip-markers.txt`.
