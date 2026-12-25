@@ -235,7 +235,7 @@ public final class Account {
 	}
 
 	// 12 hex digits of the time, 20 random ones. The server rejects old or reused ones.
-	private static String nonce() {
+	static String nonce() {
 		byte[] random = new byte[10];
 		RANDOM.nextBytes(random);
 		return String.format("%012x", System.currentTimeMillis()) + HexFormat.of().formatHex(random);

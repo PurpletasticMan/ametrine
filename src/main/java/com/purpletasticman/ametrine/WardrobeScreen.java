@@ -425,6 +425,9 @@ public class WardrobeScreen extends AmetrineScreen {
 		for (int i = 0; i < Math.min(2, lines.size()); i++) {
 			g.text(this.font, lines.get(i), x, y + i * 10, error ? 0xFFFF9A9A : 0xFF9DFFB8, true);
 		}
+		if (Account.state() == Account.State.ERROR) {
+			g.text(this.font, "Settings > Check connection", x, y + 20, 0xFFD9B8FF, true);
+		}
 	}
 
 	// non-looping emotes end, so start them again after a short pause

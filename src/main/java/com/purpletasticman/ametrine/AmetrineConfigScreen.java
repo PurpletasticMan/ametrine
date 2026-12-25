@@ -47,6 +47,8 @@ public class AmetrineConfigScreen extends AmetrineScreen {
 			}
 		}, FlatButton.Style.PANEL);
 		addRenderableWidget(discordButton);
+		addRenderableWidget(new FlatButton(right, 146, 150, 20, "Check connection",
+				b -> this.minecraft.gui.setScreen(new DiagnosticsScreen(this)), FlatButton.Style.PANEL));
 
 		addBackButton("Done");
 	}
