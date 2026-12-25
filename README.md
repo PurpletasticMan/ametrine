@@ -16,7 +16,7 @@ Press a key while you stream or record and the time is saved to `ametrine/clip-m
 FPS, a recording timer and WASD/space keystrokes in a purple panel. Every part is off by default and switched on one by one in the settings.
 
 **Emotes (R)**
-Open the emote menu, pick one and your character plays it. Move or jump to stop. Press F5 to see yourself from outside. Every emote has a preview that shows your own player. Included: Wave, Bounce, Thumbs Up, Galaxy Spin, Star Pose, Dab, The Shuffle and Balloon Head.
+Open the emote wheel, pick one and your character plays it. Edit the wheel to put your favourites in its eight slots. Move or jump to stop. Press F5 to see yourself from outside. Every emote has a preview that shows your own player. Included: Wave, Bounce, Thumbs Up, Galaxy Spin, Star Pose, Dab, The Shuffle and Balloon Head.
 
 **Wardrobe**
 A wardrobe screen with Outfits, Skins, Emotes and Cosmetics, items grouped into sections, search and sort, and a preview of your player on the left. Buy things with Purple Coins and Ametrine, or redeem a code. Find it in the new buttons on the title screen and the pause menu.

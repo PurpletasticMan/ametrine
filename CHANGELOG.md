@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.1
+- The Wardrobe always says why it can't sign in, instead of only showing "--".
+- Emote wheel on R: eight slots, "Edit wheel" changes them, "All emotes" opens the full list.
+- Your player in the Wardrobe sits in the middle of its box.
+- Items without a picture show the Ametrine shard.
+- The icon and the shard are back to their gold and purple colours.
+- Backend: codes that only give items that don't exist are no longer used up. The SQL and both functions were tested against a real database.
+
 ## 0.7.0
 - The mod is now called Ametrine, the Store is now the Wardrobe.
 - New Wardrobe layout: player preview, card grid with six rarities, search, sort, section list with icons.
