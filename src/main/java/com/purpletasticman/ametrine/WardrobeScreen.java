@@ -375,7 +375,7 @@ public class WardrobeScreen extends AmetrineScreen {
 		int boxH = boxBottom - boxTop;
 		var emote = selected == null ? null : EmoteLibrary.forItem(selected.id);
 
-		if (!PreviewAvatar.draw(g, x0 + 4, boxTop, x0 + previewW - 4, boxBottom, boxH * 0.43f)) {
+		if (!PreviewAvatar.draw(g, x0 + 4, boxTop, x0 + previewW - 4, boxBottom, boxH * 0.47f)) {
 			int u = Math.max(2, Math.min(5, boxH / 38));
 			Emote shown = emote != null && selected.isEmote() ? emote : IDLE;
 			float t = shown == IDLE ? 0 : (System.currentTimeMillis() / 50f) % (shown.length + 15);
@@ -383,6 +383,7 @@ public class WardrobeScreen extends AmetrineScreen {
 		}
 
 		int tx = x0 + 6;
+		drawStatus(g, tx, textTop + 60);
 		if (selected == null) {
 			g.text(this.font, "Pick something to look at.", tx, textTop + 4, 0xFFD9B8FF, true);
 			return;
@@ -406,15 +407,23 @@ public class WardrobeScreen extends AmetrineScreen {
 			g.text(this.font, String.valueOf(selected.price), tx + 11, textTop + 48, 0xFFFFFFFF, true);
 		}
 
-		int y = textTop + 60;
+	}
+
+	// what the account is doing, or why it can't sign in. Shown whether or not something is selected.
+	private void drawStatus(GuiGraphicsExtractor g, int x, int y) {
 		if (Account.busy()) {
-			g.text(this.font, "Working...", tx, y, 0xFFE9D5FF, true);
-		} else {
-			int color = Account.messageIsError() ? 0xFFFF9A9A : 0xFF9DFFB8;
-			var message = Ui.wrap(this.font, Account.message(), previewW - 12);
-			for (int i = 0; i < Math.min(2, message.size()); i++) {
-				g.text(this.font, message.get(i), tx, y + i * 10, color, true);
-			}
+			g.text(this.font, "Working...", x, y, 0xFFE9D5FF, true);
+			return;
+		}
+		String text = Account.message();
+		boolean error = Account.messageIsError();
+		if (text.isEmpty() && Account.state() == Account.State.ERROR) {
+			text = "Couldn't sign in.";
+			error = true;
+		}
+		var lines = Ui.wrap(this.font, text, previewW - 12);
+		for (int i = 0; i < Math.min(2, lines.size()); i++) {
+			g.text(this.font, lines.get(i), x, y + i * 10, error ? 0xFFFF9A9A : 0xFF9DFFB8, true);
 		}
 	}
 

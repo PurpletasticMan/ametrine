@@ -62,7 +62,7 @@ public class AmetrineClient implements ClientModInitializer {
 				AmetrineHud.toast("Marker saved at " + ClipMarkers.addMarker());
 			}
 			while (emoteKey.consumeClick()) {
-				client.gui.setScreen(new EmoteScreen(null));
+				client.gui.setScreen(new EmoteWheelScreen(null));
 			}
 			while (resetKey.consumeClick()) {
 				ClipMarkers.resetTimer();

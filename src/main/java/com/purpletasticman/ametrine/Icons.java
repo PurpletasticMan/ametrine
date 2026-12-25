@@ -4,25 +4,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 // Small icons drawn in code. The picture icons are textures, see Tex.
 public final class Icons {
-	public static final String[] GEM = {
-		"................",
-		".....EEEEEE.....",
-		"....EWWFFFFE....",
-		"...EWWFFFFFME...",
-		"..EEEEEEEEEEEE..",
-		"..EWFFFFFFFFME..",
-		"..EFFFFFFFFMME..",
-		"...EFFFFFFMME...",
-		"....EFFFFMME....",
-		".....EFFFMME....",
-		"......EFMME.....",
-		".......EME......",
-		"........E.......",
-		"................",
-		"................",
-		"................"
-	};
-
 	public static final String[] COIN8 = {
 		"..EEEE..",
 		".EFFFFE.",

@@ -162,12 +162,21 @@ public final class Account {
 		} catch (Exception ignored) {
 		}
 
-		if (status == 404) {
-			fail("The account service isn't set up yet (function not found).");
+		boolean ours = json != null && (json.has("ok") || json.has("error"));
+		if (status == 404 && !ours) {
+			fail("The account service isn't deployed yet (no function called 'account').");
+			return;
+		}
+		if (status == 401 && !ours) {
+			fail("Supabase turned the request away. Switch Verify JWT off for the account function.");
 			return;
 		}
 		if (json == null) {
 			fail("Unexpected answer from the server (HTTP " + status + ").");
+			return;
+		}
+		if (!ours) {
+			fail(json.has("message") ? json.get("message").getAsString() : "Unexpected answer (HTTP " + status + ").");
 			return;
 		}
 

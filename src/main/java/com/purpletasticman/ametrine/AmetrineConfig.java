@@ -30,6 +30,9 @@ public final class AmetrineConfig {
 	public boolean hideIpAddresses = true;
 	public List<String> blockedWords = new ArrayList<>();
 
+	// the 8 slots of the emote wheel, an empty string is an empty slot
+	public List<String> emoteWheel = new ArrayList<>();
+
 	private AmetrineConfig() {
 	}
 
@@ -72,6 +75,27 @@ public final class AmetrineConfig {
 		var fresh = new AmetrineConfig();
 		fresh.save();
 		return fresh;
+	}
+
+	// until you change a slot the wheel holds the first eight emotes
+	public List<String> wheel() {
+		List<String> ids = new ArrayList<>();
+		if (emoteWheel == null || emoteWheel.isEmpty()) {
+			ids.addAll(EmoteLibrary.all().keySet());
+		} else {
+			ids.addAll(emoteWheel);
+		}
+		while (ids.size() < 8) {
+			ids.add("");
+		}
+		return ids.subList(0, 8);
+	}
+
+	public void setWheelSlot(int slot, String emoteId) {
+		var ids = new ArrayList<>(wheel());
+		ids.set(slot, emoteId);
+		emoteWheel = ids;
+		save();
 	}
 
 	public void save() {

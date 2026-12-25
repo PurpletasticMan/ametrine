@@ -31,7 +31,7 @@ public class ServerRow extends Button {
 
 		// no server icon to show, so a gem on a dark tile
 		g.fill(x + 2, y + 2, x + 34, y + 34, 0xFF1D1330);
-		Icons.draw(g, Icons.GEM, x + 2, y + 2, 2);
+		Tex.draw(g, Tex.SHARD, x + 2, y + 2, 32);
 
 		int tx = x + 38;
 		int room = width - 42;

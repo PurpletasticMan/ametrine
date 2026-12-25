@@ -47,7 +47,7 @@ public class EmotePreviewScreen extends AmetrineScreen {
 
 		int box = Math.max(80, this.height - 130);
 		int left = this.width / 2 - box / 2;
-		if (!PreviewAvatar.draw(g, left, 40, left + box, 40 + box, box * 0.43f)) {
+		if (!PreviewAvatar.draw(g, left, 40, left + box, 40 + box, box * 0.47f)) {
 			long cycle = emote.length + 15;
 			float tick = ((System.currentTimeMillis() - startedAt) / 50f) % cycle;
 			int u = Math.max(2, Math.min(6, (this.height - 110) / 46));

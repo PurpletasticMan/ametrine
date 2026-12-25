@@ -28,7 +28,7 @@ public final class ItemArt {
 			Mannequin.draw(g, emote, emote.length * 0.45f, x + 16 * u, y, u);
 			return;
 		}
-		Icons.draw(g, Icons.GEM, x, y, 2 * u);
+		Tex.draw(g, Tex.SHARD, x, y, 32 * u);
 	}
 
 	private static String baseId(String id) {

@@ -19,6 +19,10 @@ import java.util.concurrent.CompletableFuture;
 public final class PreviewAvatar {
 	public static final int ID = Integer.MIN_VALUE + 4242;
 
+	// Drawn from a render state the feet sit at the middle of the box. The game adds half the
+	// entity height when it is given an entity, here we have to do that ourselves (a player is 1.8 tall).
+	private static final float LIFT = 0.0625F + 0.9F;
+
 	private static volatile Object titleSkin;
 	private static boolean skinRequested;
 	private static boolean warned;
@@ -35,7 +39,7 @@ public final class PreviewAvatar {
 				if (state instanceof AvatarRenderState avatar) {
 					avatar.id = ID;
 				}
-				EntityPortraitWidget.extractEntityInInventoryFollowsMouse(g, x0, y0, x1, y1, scale, 0.0625F, 0.0F, state);
+				EntityPortraitWidget.extractEntityInInventoryFollowsMouse(g, x0, y0, x1, y1, scale, LIFT, 0.0F, state);
 				return true;
 			}
 
@@ -43,7 +47,7 @@ public final class PreviewAvatar {
 			if (state == null) {
 				return false;
 			}
-			EntityPortraitWidget.extractEntityInInventoryFollowsMouse(g, x0, y0, x1, y1, scale, 0.0625F, 0.0F, state);
+			EntityPortraitWidget.extractEntityInInventoryFollowsMouse(g, x0, y0, x1, y1, scale, LIFT, 0.0F, state);
 			return true;
 		} catch (Throwable t) {
 			if (!warned) {

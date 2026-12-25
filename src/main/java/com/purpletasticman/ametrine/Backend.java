@@ -7,7 +7,7 @@ public final class Backend {
 	public static final String ANON_KEY = "sb_publishable_dnCE4xof6Jf2b_TD79ks0Q_aatcCqPu";
 
 	// invite link of your Discord server, shown next to the link code (leave empty to hide it)
-	public static final String DISCORD_INVITE = "https://discord.gg/f43fdajm4w";
+	public static final String DISCORD_INVITE = "";
 
 	private Backend() {
 	}
