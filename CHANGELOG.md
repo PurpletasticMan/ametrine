@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.2
+- Settings > Check connection walks through every step the Wardrobe needs and shows the first one that fails.
+
 ## 0.7.1
 - The Wardrobe always says why it can't sign in, instead of only showing "--".
 - Emote wheel on R: eight slots, "Edit wheel" changes them, "All emotes" opens the full list.
