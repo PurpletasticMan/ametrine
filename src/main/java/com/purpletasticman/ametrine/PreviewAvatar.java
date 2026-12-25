@@ -4,8 +4,11 @@ import com.mojang.authlib.GameProfile;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.social.EntityPortraitWidget;
+import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.world.entity.Entity;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -35,7 +38,7 @@ public final class PreviewAvatar {
 		var mc = Minecraft.getInstance();
 		try {
 			if (mc.player != null) {
-				var state = EntityPortraitWidget.extractRenderState(mc.player);
+				var state = extractRenderState(mc.player);
 				if (state instanceof AvatarRenderState avatar) {
 					avatar.id = ID;
 				}
@@ -58,6 +61,20 @@ public final class PreviewAvatar {
 		}
 	}
 
+	private static EntityRenderState extractRenderState(Entity entity) {
+		EntityRenderer<? super Entity, ?> renderer = Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(entity);
+		EntityRenderState state = renderer.createRenderState(entity, 1.0F);
+		state.shadowPieces.clear();
+		state.outlineColor = 0;
+		if (state instanceof LivingEntityRenderState living) {
+			living.boundingBoxWidth /= living.scale;
+			living.boundingBoxHeight /= living.scale;
+			living.eyeHeight /= living.scale;
+			living.scale = 1.0F;
+		}
+		return state;
+	}
+
 	private static AvatarRenderState titleState() {
 		Object skin = titleSkin;
 		if (!skinRequested) {
@@ -72,7 +89,6 @@ public final class PreviewAvatar {
 		var state = new AvatarRenderState();
 		state.id = ID;
 		set(state, "skin", skin);
-		set(state, "entityType", EntityType.PLAYER);
 		for (String flag : new String[]{"showHat", "showJacket", "showLeftSleeve", "showRightSleeve", "showLeftPants", "showRightPants"}) {
 			set(state, flag, Boolean.TRUE);
 		}
