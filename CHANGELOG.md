@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.3
+- The player preview no longer depends on methods that 26.4 made private, so it builds again.
+
 ## 0.7.2
 - Settings > Check connection walks through every step the Wardrobe needs and shows the first one that fails.
 
