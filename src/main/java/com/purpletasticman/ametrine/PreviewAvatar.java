@@ -4,11 +4,10 @@ import com.mojang.authlib.GameProfile;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.social.EntityPortraitWidget;
-import net.minecraft.client.renderer.entity.state.AvatarRenderState;
-import net.minecraft.world.entity.EntityType;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -16,6 +15,9 @@ import java.util.concurrent.CompletableFuture;
 // Your player model for menus. It is drawn from its own render state with its own id,
 // so an emote shown here never touches your character in the world.
 // Without a world (title screen) the state is built by hand from your skin.
+//
+// The game keeps changing which of these methods are public (the one that makes a render
+// state for a player was made private in 26.4), so they're looked up by name when this runs.
 public final class PreviewAvatar {
 	public static final int ID = Integer.MIN_VALUE + 4242;
 
@@ -34,20 +36,12 @@ public final class PreviewAvatar {
 	public static boolean draw(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, float scale) {
 		var mc = Minecraft.getInstance();
 		try {
-			if (mc.player != null) {
-				var state = EntityPortraitWidget.extractRenderState(mc.player);
-				if (state instanceof AvatarRenderState avatar) {
-					avatar.id = ID;
-				}
-				EntityPortraitWidget.extractEntityInInventoryFollowsMouse(g, x0, y0, x1, y1, scale, LIFT, 0.0F, state);
-				return true;
-			}
-
-			var state = titleState();
+			Object state = mc.player != null ? stateOf(mc.player) : titleState();
 			if (state == null) {
 				return false;
 			}
-			EntityPortraitWidget.extractEntityInInventoryFollowsMouse(g, x0, y0, x1, y1, scale, LIFT, 0.0F, state);
+			set(state, "id", ID);
+			drawState(g, x0, y0, x1, y1, scale, state);
 			return true;
 		} catch (Throwable t) {
 			if (!warned) {
@@ -58,7 +52,48 @@ public final class PreviewAvatar {
 		}
 	}
 
-	private static AvatarRenderState titleState() {
+	// the render state of a player, the same thing the game builds to draw them
+	private static Object stateOf(Object player) throws Exception {
+		for (Method m : EntityPortraitWidget.class.getDeclaredMethods()) {
+			if (m.getName().equals("extractRenderState") && m.getParameterCount() == 1
+					&& Modifier.isStatic(m.getModifiers()) && m.getParameterTypes()[0].isInstance(player)) {
+				m.setAccessible(true);
+				return m.invoke(null, player);
+			}
+		}
+
+		// otherwise ask the player's own renderer
+		Object dispatcher = Identity.call(Minecraft.getInstance(), "getEntityRenderDispatcher", "entityRenderDispatcher");
+		for (Method m : dispatcher.getClass().getMethods()) {
+			if (m.getName().equals("getRenderer") && m.getParameterCount() == 1 && m.getParameterTypes()[0].isInstance(player)) {
+				Object renderer = m.invoke(dispatcher, player);
+				for (Method create : renderer.getClass().getMethods()) {
+					if (create.getName().equals("createRenderState") && create.getParameterCount() == 2) {
+						return create.invoke(renderer, player, 1.0F);
+					}
+				}
+			}
+		}
+		throw new NoSuchMethodException("a way to make a render state for the player");
+	}
+
+	private static void drawState(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, float scale, Object state) throws Exception {
+		for (Method m : EntityPortraitWidget.class.getDeclaredMethods()) {
+			if (!m.getName().equals("extractEntityInInventoryFollowsMouse") || m.getParameterCount() != 9
+					|| !Modifier.isStatic(m.getModifiers())) {
+				continue;
+			}
+			if (!m.getParameterTypes()[8].isInstance(state)) {
+				continue;
+			}
+			m.setAccessible(true);
+			m.invoke(null, g, x0, y0, x1, y1, scale, LIFT, 0.0F, state);
+			return;
+		}
+		throw new NoSuchMethodException("extractEntityInInventoryFollowsMouse that takes a render state");
+	}
+
+	private static Object titleState() throws Exception {
 		Object skin = titleSkin;
 		if (!skinRequested) {
 			skinRequested = true;
@@ -69,10 +104,11 @@ public final class PreviewAvatar {
 			return null;
 		}
 
-		var state = new AvatarRenderState();
-		state.id = ID;
+		var type = Class.forName("net.minecraft.client.renderer.entity.state.AvatarRenderState");
+		var constructor = type.getDeclaredConstructor();
+		constructor.setAccessible(true);
+		Object state = constructor.newInstance();
 		set(state, "skin", skin);
-		set(state, "entityType", EntityType.PLAYER);
 		for (String flag : new String[]{"showHat", "showJacket", "showLeftSleeve", "showRightSleeve", "showLeftPants", "showRightPants"}) {
 			set(state, flag, Boolean.TRUE);
 		}

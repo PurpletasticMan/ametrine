@@ -68,7 +68,7 @@ public final class Identity {
 		}
 	}
 
-	private static Object call(Object target, String... names) throws Exception {
+	static Object call(Object target, String... names) throws Exception {
 		for (String name : names) {
 			for (Method m : target.getClass().getMethods()) {
 				if (m.getName().equals(name) && m.getParameterCount() == 0) {
