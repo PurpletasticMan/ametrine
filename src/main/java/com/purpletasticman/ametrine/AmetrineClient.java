@@ -32,7 +32,7 @@ public class AmetrineClient implements ClientModInitializer {
 		var hudKey = bind("toggle_hud", InputConstants.KEY_H);
 		var streamerKey = bind("toggle_streamer", InputConstants.KEY_K);
 		var markerKey = bind("clip_marker", InputConstants.KEY_J);
-		var resetKey = bind("reset_timer", -1); // not bound until the player picks a key
+		var resetKey = bind("reset_timer", InputConstants.UNKNOWN.getValue()); // not bound until the player picks a key
 		var emoteKey = bind("emote_menu", InputConstants.KEY_R);
 
 		AmetrineHud.register();
@@ -72,7 +72,6 @@ public class AmetrineClient implements ClientModInitializer {
 	}
 
 	private static KeyMapping bind(String name, int key) {
-		return KeyMappingHelper.registerKeyMapping(
-				new KeyMapping("key.ametrine." + name, InputConstants.Type.KEYBOARD, key, CATEGORY));
+		return KeyMappingHelper.registerKeyMapping(new KeyMapping("key.ametrine." + name, key, CATEGORY));
 	}
 }

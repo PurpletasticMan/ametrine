@@ -4,6 +4,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -74,6 +75,7 @@ public class WardrobeScreen extends AmetrineScreen {
 
 	public WardrobeScreen(Screen parent) {
 		super(Component.literal("Wardrobe"), parent);
+		PreviewAvatar.resetRotation();
 	}
 
 	@Override
@@ -186,15 +188,32 @@ public class WardrobeScreen extends AmetrineScreen {
 	}
 
 	private void buy() {
-		if (selected != null) {
-			Account.buy(selected.id);
+		if (selected == null) {
+			return;
 		}
+		if (Account.owns(selected.id) && Capes.exists(selected.id)) {
+			var config = AmetrineConfig.get();
+			config.equippedCape = selected.id.equals(config.equippedCape) ? "" : selected.id;
+			config.save();
+			return;
+		}
+		Account.buy(selected.id);
 	}
 
 	@Override
 	public void onClose() {
 		EmotePlayer.stopPreview();
 		super.onClose();
+	}
+
+	// dragging anywhere that isn't a button turns your player
+	@Override
+	public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
+		if (super.mouseDragged(event, dragX, dragY)) {
+			return true;
+		}
+		PreviewAvatar.rotate((float) dragX * 1.5f);
+		return true;
 	}
 
 	@Override
@@ -375,7 +394,10 @@ public class WardrobeScreen extends AmetrineScreen {
 		int boxH = boxBottom - boxTop;
 		var emote = selected == null ? null : EmoteLibrary.forItem(selected.id);
 
-		if (!PreviewAvatar.draw(g, x0 + 4, boxTop, x0 + previewW - 4, boxBottom, boxH * 0.47f)) {
+		// a cape you pick is shown on the player, otherwise the one you wear
+		String cape = selected != null && Capes.exists(selected.id) ? selected.id : AmetrineConfig.get().equippedCape;
+		g.text(this.font, "Drag to turn", x0 + previewW / 2 - this.font.width("Drag to turn") / 2, boxBottom - 8, 0xFFB98CE8, false);
+		if (!PreviewAvatar.draw(g, x0 + 4, boxTop, x0 + previewW - 4, boxBottom, boxH * 0.47f, cape)) {
 			int u = Math.max(2, Math.min(5, boxH / 38));
 			Emote shown = emote != null && selected.isEmote() ? emote : IDLE;
 			float t = shown == IDLE ? 0 : (System.currentTimeMillis() / 50f) % (shown.length + 15);
@@ -451,7 +473,10 @@ public class WardrobeScreen extends AmetrineScreen {
 		boolean active = false;
 		if (selected != null) {
 			int have = selected.usesAmetrine() ? Account.ametrine() : Account.coins();
-			if (Account.owns(selected.id)) {
+			if (Account.owns(selected.id) && Capes.exists(selected.id)) {
+				label = selected.id.equals(AmetrineConfig.get().equippedCape) ? "Take off" : "Wear";
+				active = true;
+			} else if (Account.owns(selected.id)) {
 				label = "Owned";
 			} else if (selected.isUnobtainable()) {
 				label = "Unobtainable";

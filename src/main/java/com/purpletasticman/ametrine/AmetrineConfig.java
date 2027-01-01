@@ -30,6 +30,9 @@ public final class AmetrineConfig {
 	public boolean hideIpAddresses = true;
 	public List<String> blockedWords = new ArrayList<>();
 
+	// the cape you wear (an item id), empty for none
+	public String equippedCape = "";
+
 	// the 8 slots of the emote wheel, an empty string is an empty slot
 	public List<String> emoteWheel = new ArrayList<>();
 

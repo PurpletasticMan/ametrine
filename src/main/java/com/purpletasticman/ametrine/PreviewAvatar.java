@@ -25,6 +25,7 @@ public final class PreviewAvatar {
 	// entity height when it is given an entity, here we have to do that ourselves (a player is 1.8 tall).
 	private static final float LIFT = 0.0625F + 0.9F;
 
+	private static float yaw;
 	private static volatile Object titleSkin;
 	private static boolean skinRequested;
 	private static boolean warned;
@@ -32,8 +33,21 @@ public final class PreviewAvatar {
 	private PreviewAvatar() {
 	}
 
-	// false means nothing was drawn and the caller should show the flat figure
+	// dragging in the Wardrobe turns the player
+	public static void rotate(float degrees) {
+		yaw += degrees;
+	}
+
+	public static void resetRotation() {
+		yaw = 0;
+	}
+
 	public static boolean draw(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, float scale) {
+		return draw(g, x0, y0, x1, y1, scale, AmetrineConfig.get().equippedCape);
+	}
+
+	// false means nothing was drawn and the caller should show the flat figure
+	public static boolean draw(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, float scale, String cape) {
 		var mc = Minecraft.getInstance();
 		try {
 			Object state = mc.player != null ? stateOf(mc.player) : titleState();
@@ -41,6 +55,13 @@ public final class PreviewAvatar {
 				return false;
 			}
 			set(state, "id", ID);
+			// 180 is facing the screen
+			set(state, "bodyRot", 180F + yaw);
+			set(state, "yRot", 0F);
+			set(state, "xRot", 0F);
+			if (cape != null && !cape.isEmpty()) {
+				Capes.dress(state, cape);
+			}
 			drawState(g, x0, y0, x1, y1, scale, state);
 			return true;
 		} catch (Throwable t) {
