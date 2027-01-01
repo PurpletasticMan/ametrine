@@ -19,7 +19,7 @@ FPS, a recording timer and WASD/space keystrokes in a purple panel. Every part i
 Open the emote wheel, pick one and your character plays it. Edit the wheel to put your favourites in its eight slots. Move or jump to stop. Press F5 to see yourself from outside. Every emote has a preview that shows your own player. Included: Wave, Bounce, Thumbs Up, Galaxy Spin, Star Pose, Dab, The Shuffle and Balloon Head.
 
 **Wardrobe**
-A wardrobe screen with Outfits, Skins, Emotes and Cosmetics, items grouped into sections, search and sort, and a preview of your player on the left. Buy things with Purple Coins and Ametrine, or redeem a code. Find it in the new buttons on the title screen and the pause menu.
+A wardrobe screen with Outfits, Skins, Emotes and Cosmetics, items grouped into sections, search and sort, and your own player on the left that you can turn by dragging. Capes you own can be worn. Buy things with Purple Coins and Ametrine, or redeem a code. Find it in the new buttons on the title screen and the pause menu.
 
 **Discord**
 Link your Discord account in the settings and get the Discord Aura.

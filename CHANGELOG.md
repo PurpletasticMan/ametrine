@@ -1,6 +1,12 @@
 # Changelog
 
+## 0.7.4
+- Fixed the crash when joining a world (and the stuck mouse): the unbound Reset timer key used a key number the new 26.4 input system doesn't accept.
+- Drag in the Wardrobe to turn your player.
+- Capes show on your player in the Wardrobe, and you can wear the ones you own (Wear / Take off).
+
 ## 0.7.3
+- Backend: the one-time login id is now checked inside the database, so the account function needs no direct table access. If the database ever refuses something, the reason is shown instead of "Try again". Run backend/account.sql again and redeploy the account function.
 - The player preview no longer depends on methods that 26.4 made private, so it builds again.
 
 ## 0.7.2
